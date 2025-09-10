@@ -1,0 +1,73 @@
+/* Full-screen Home section with LiquidEther background */
+.home-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Align content left */
+  overflow: hidden;
+  background: #000; /* Fallback */
+}
+
+/* LiquidEther stays behind */
+.liquid-ether-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Foreground hero text */
+.home-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  padding-left: 5rem; /* Push content away from edge */
+  color: #eaf0ff;
+  text-align: left; /* Left-aligned */
+}
+
+/* Main headline */
+.home-content h1 {
+  font-size: 3rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.home-content h1 span {
+  font-style: italic;
+  font-weight: 400;
+  color: #c7b7ff; /* Futuristic purple accent */
+}
+
+/* Subheadline */
+.home-content p {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  color: #b0b6c2;
+  max-width: 480px;
+}
+
+/* Futuristic button */
+.cta-button {
+  margin-top: 2rem;
+  padding: 0.9rem 2rem;
+  background: linear-gradient(90deg, #5227ff, #9f70ff);
+  border: none;
+  border-radius: 9999px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(82, 39, 255, 0.5);
+}

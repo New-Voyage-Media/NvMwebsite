@@ -1,0 +1,82 @@
+/* src/components/Navbar.css */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Space between logo and links */
+  align-items: center;
+  padding: 10px 28px;
+  margin: 20px auto;
+  max-width: 1200px;
+  border-radius: 30px;
+  color: #e8ecff;
+  font-family: "Orbitron", "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  position: sticky;
+  top: 20px;
+  z-index: 50;
+
+  /* Futuristic glass look */
+  background: linear-gradient(120deg, rgba(23, 39, 246, 0.08), rgba(69, 102, 255, 0.06)) padding-box,
+              linear-gradient(120deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)) border-box;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 4px 20px rgba(0, 20, 100, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Logo on the far left */
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #e0e7ff;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(140, 179, 255, 0.7), 0 0 25px rgba(80, 120, 255, 0.4);
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.logo:hover {
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* Navigation links on the far right */
+.nav-links {
+  --underline-left: 0px;
+  --underline-width: 0px;
+
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  padding: 6px 2px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #cfe0ff;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  padding: 6px 2px;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-links li:hover a,
+.nav-links li.active a {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(160, 190, 255, 0.8);
+}
+
+/* Animated underline */
+.nav-underline {
+  position: absolute;
+  left: var(--underline-left);
+  bottom: -4px;
+  width: var(--underline-width);
+  height: 2px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(140, 179, 255, 0.9), rgba(224, 231, 255, 0.95));
+  box-shadow: 0 0 12px rgba(164, 194, 255, 0.6);
+  transition: left 200ms ease, width 200ms ease;
+}
