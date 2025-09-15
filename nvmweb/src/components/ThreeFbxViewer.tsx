@@ -53,9 +53,46 @@ const ThreeObjViewer: React.FC = () => {
       const objLoader = new OBJLoader();
       objLoader.setMaterials(mtl);
       objLoader.load("/reflex-camera/source/reflex-camera-obj/reflex_camera.obj", (object) => {
+        // Scale down the object to fit better in the scene
+        object.scale.setScalar(0.8);
         scene.add(object);
 
         // Center + scale camera on model
+        const box = new THREE.Box3().setFromObject(object);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3()).length();
+
+        controls.target.copy(center);
+        camera.position.set(center.x + size, center.y + size * 0.5, center.z + size);
+        camera.lookAt(center);
+      }, 
+      // Progress callback
+      (progress) => {
+        console.log('Loading progress:', (progress.loaded / progress.total * 100) + '%');
+      },
+      // Error callback
+      (error) => {
+        console.error('Error loading OBJ:', error);
+        // Fallback: create a simple camera-like geometry
+        const geometry = new THREE.BoxGeometry(2, 1.5, 1);
+        const material = new THREE.MeshPhongMaterial({ color: 0x333333 });
+        const fallbackCamera = new THREE.Mesh(geometry, material);
+        scene.add(fallbackCamera);
+      });
+    }, 
+    // Progress callback for MTL
+    (progress) => {
+      console.log('MTL loading progress:', (progress.loaded / progress.total * 100) + '%');
+    },
+    // Error callback for MTL
+    (error) => {
+      console.error('Error loading MTL:', error);
+      // Try loading just the OBJ without materials
+      const objLoader = new OBJLoader();
+      objLoader.load("/reflex-camera/source/reflex-camera-obj/reflex_camera.obj", (object) => {
+        object.scale.setScalar(0.8);
+        scene.add(object);
+        
         const box = new THREE.Box3().setFromObject(object);
         const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3()).length();

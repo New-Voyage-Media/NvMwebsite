@@ -3,4 +3,19 @@ body, html {
   padding: 0;
   width: 100%;
   height: 100%;
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Override index.css body styles that interfere with layout */
+body {
+  display: block !important; /* Override flex from index.css */
+  place-items: unset !important; /* Remove centering */
+  min-width: unset !important;
+  min-height: unset !important;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: block; /* Ensure normal document flow */
 }

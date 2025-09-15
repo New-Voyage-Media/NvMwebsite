@@ -7,7 +7,8 @@ const Navbar: React.FC = () => {
       { label: "Home", href: "#home" },
       { label: "About", href: "#about" },
       { label: "Work", href: "#work" },
-      { label: "Pages", href: "#pages" },
+      { label: "Services", href: "#services" },
+      { label: "Get in touch", href: "#get-in-touch" },
     ],
     []
   );
@@ -39,10 +40,42 @@ const Navbar: React.FC = () => {
     listRef.current.style.setProperty("--underline-width", `${width}px`);
   };
 
+  // Smooth scroll with offset for fixed navbar
+  const handleNavClick = (href: string) => {
+    const target = document.querySelector(href) as HTMLElement;
+    if (!target) return;
+
+    const navbarHeight = document.querySelector(".navbar")?.clientHeight || 0;
+    const top = target.offsetTop - navbarHeight;
+
+    window.scrollTo({
+      top,
+      behavior: "smooth",
+    });
+
+    setActiveHref(href);
+  };
+
+  // Update active link on scroll
   useEffect(() => {
-    const initial = window.location.hash || "#home";
-    setActiveHref(initial);
-  }, []);
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      for (const link of links) {
+        const section = document.querySelector(link.href) as HTMLElement;
+        if (!section) continue;
+        const navbarHeight = document.querySelector(".navbar")?.clientHeight || 0;
+        if (
+          scrollPosition >= section.offsetTop - navbarHeight - 10 &&
+          scrollPosition < section.offsetTop + section.offsetHeight - navbarHeight - 10
+        ) {
+          setActiveHref(link.href);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [links]);
 
   useEffect(() => {
     positionUnderline();
@@ -57,7 +90,13 @@ const Navbar: React.FC = () => {
       <ul className="nav-links" ref={listRef}>
         {links.map((l) => (
           <li key={l.href} className={activeHref === l.href ? "active" : ""}>
-            <a href={l.href} onClick={() => setActiveHref(l.href)}>
+            <a
+              href={l.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(l.href);
+              }}
+            >
               {l.label}
             </a>
           </li>
